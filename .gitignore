@@ -1,0 +1,61 @@
+# ===========================
+# Node.js
+# ===========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-store/
+
+# ===========================
+# TypeScript
+# ===========================
+dist/
+build/
+*.tsbuildinfo
+
+# ===========================
+# Environment Files
+# ===========================
+.env
+.env.*.local
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+*.log.*
+debug.log
+
+# ===========================
+# Editor Stuff
+# ===========================
+.vscode/
+.idea/
+*.swp
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Optional: compile outputs
+# ===========================
+coverage/
+.tmp/
+.temp/
+cache/
+
+# ===========================
+# Optional: Redis / Docker
+# ===========================
+docker-data/
+redis-data/
+*.aof
+*.rdb
