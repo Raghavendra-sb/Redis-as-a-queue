@@ -1,0 +1,147 @@
+Websokects : there is a persistent connection between the client and the server
+
+Both belong to the Application Layer in the OSI model / Internet model.
+HTTP → Application Layer Protocol
+WebSocket → Application Layer Protocol
+They define how applications communicate, not how data is transported.
+
+Http : 
+HTTP is an application-layer protocol.
+Runs top on tcp.
+tcp first builds a connection via 3 way handshake
+
+Communication pattern
+
+HTTP is request–response based.
+
+Client sends request → Server replies → connection may close.
+
+it is half duplex, coz only the client can send the request
+
+Websockets:
+Built on top of TCP.
+
+. Connection setup
+
+Two steps:
+
+1)TCP 3-way handshake
+
+HTTP Upgrade handshake (client sends Upgrade: websocket → server replies 101 Switching Protocols)
+
+leetcode does pooling :
+askig again and again is the thing done , is the thing done
+
+
+day2:
+we will be learing about queues , pubsubs and the redis(cache,database,messagebroker)
+
+pubsubs
+
+Imagine a situation where we will be having multiple websockets severs connected to clients , and the worker after completion of his job , shld send the response right , but whom to send it cant go to everyone and be asking are u the one who gave work to me take the response right 
+
+so here pubsubs comes into picture
+wht it does is the workers provides the response to the pubsub and let the pubsub handle whom to send , the send will be decided who got subscribed to the pubsubs
+
+
+
+
+
+
+
+
+
+day 3.
+i ran redis locally using docker . 
+
+go throudh codes
+
+next problem . how do i interact with with the redis
+inorder to do this i ideally need to install redis--cli but thankfully we have got redis cli , within the container as we start the redis locally,so i need to just go inside the container and use the redis cli
+
+docker compose up -d
+docker exec -it my-redis /bin/bash
+redis-cli
+
+🚀 Redis Basic Commands (Short Notes)
+🟩 SET — store a value
+SET mykey "Hello"
+Stores the string "Hello" into key mykey.
+
+🟦 GET — retrieve a value
+GET mykey
+Returns:
+"Hello"
+
+🟥 DEL — delete a key
+DEL mykey
+Deletes the key completely.
+
+
+🟧 HASH Commands (HSET / HGET / HDEL)
+Hash is like an object or JSON with fields.
+
+HSET — Set fields
+HSET user:100 name "John Doe" email "user@example.com" age "30"
+
+This creates a hash:
+user:100 = {
+   name: "John Doe",
+   email: "user@example.com",
+   age: "30"
+}
+HGET — Get a specific field
+HGET user:100 name
+
+Output:
+
+"John Doe"
+
+HGET user:100 email
+
+HDEL — Delete a specific field
+HDEL user:100 email
+Deletes only the "email" field, not the whole hash.
+
+________________________________________________________________________-----------------____________________________________________________________________________________________
+🚀 Redis Queue – Short Notes (CLI)
+
+Redis queue = Redis List
+
+🟢 1. Push to a Queue
+
+(Add jobs/messages to the queue)
+
+LPUSH → push to left (front)
+LPUSH problems 1
+LPUSH problems 2
+Queue now looks like:
+[2, 1]
+
+🔵 2. Pop from a Queue
+
+(Remove jobs/messages from the queue)
+RPOP → pop from right (end)
+RPOP problems
+Output:
+
+First pop → 1
+Second pop → 2
+Queue is FIFO (first in, first out).
+
+🟡 3. Blocking Pop
+Worker waits until a job arrives.
+BRPOP queue timeout
+BRPOP problems 0
+Meaning:
+Wait forever until a job arrives
+Used by background workers
+Example:
+Terminal 1:
+BRPOP problems 0
+It waits…
+Terminal 2:
+LPUSH problems 5
+Then terminal 1 immediately receives:
+1) "problems"
+2) "5"
